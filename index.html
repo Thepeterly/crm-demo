@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyTrack · Real estate CRM demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside id="side">
+  <a class="brand" href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>KeyTrack</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <p class="demo">Demo with made-up people and homes. No messages are sent.</p>
+  <button id="reset" class="btn onDark">Reset demo</button>
+</aside>
+<div id="app">
+  <header id="top">
+    <button id="search" class="searchbox">Search people, homes and actions <kbd>Ctrl K</kbd></button>
+    <label class="viewas">Showing <select id="agent"></select></label>
+    <button id="simulate" class="btn">Simulate web enquiry</button>
+    <button id="add" class="btn primary">Add lead</button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<dialog id="modal"></dialog>
+<dialog id="palette" aria-label="Quick search"><input id="pq" placeholder="Type a name, home or page" autocomplete="off"><div id="pr"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
