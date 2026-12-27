@@ -315,5 +315,26 @@ document.addEventListener('drop', e => {
   render();
 });
 window.addEventListener('hashchange', () => { $('#palette').close(); render(); scrollTo(0, 0); });
+// Enquiries left by the Harbourline website demo (same web address) become leads here.
+function importWebLeads() {
+  let inbox = [];
+  try { inbox = JSON.parse(localStorage.getItem('keytrack-inbox')) || []; localStorage.removeItem('keytrack-inbox'); } catch { return 0; }
+  inbox.forEach(w => {
+    const h = home(w.home);
+    let p = db.people.find(x => x.email === w.email);
+    if (!p) {
+      p = { id: nextId(db.people), name: String(w.name), email: String(w.email), phone: '', home: h.id, budget: h.price, beds: h.beds, source: 'Website', agent: AGENTS[db.people.length % AGENTS.length], stage: 'New', events: [] };
+      db.people.push(p);
+    }
+    p.unread = true;
+    log(p, 'enquiry', String(w.text), 'in');
+    addTask(p.id, 'Reply to website enquiry', today());
+  });
+  if (inbox.length) save();
+  return inbox.length;
+}
+window.addEventListener('storage', e => { if (e.key === 'keytrack-inbox' && importWebLeads()) { render(); toast('New website enquiry'); } });
+
 $('#agent').innerHTML = '<option value="">Whole team</option>' + options(AGENTS);
+importWebLeads();
 render();
